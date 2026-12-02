@@ -1,3 +1,37 @@
+## 0.16.4
+
+SECURITY:
+
+* `golang.org/x/net` v0.58.0 → v0.63.0. govulncheck reports 0.16.3 as reachable by
+  GO-2026-6603, GO-2026-6610, GO-2026-6611, GO-2026-6612 and GO-2026-6617. GO-2026-6860 and
+  GO-2026-6866 are in the same module but never called.
+* `golang.org/x/crypto` v0.55.0 → v0.59.0 (GO-2026-6354, GO-2026-6355, in `x/crypto/ssh`,
+  never called) and `golang.org/x/mod` → v0.43.0 (GO-2026-6179, GO-2026-6180, `sumdb`
+  verification).
+* `google.golang.org/grpc` v1.83.2 → v1.85.0 and `github.com/hashicorp/go-plugin` v1.7.0 →
+  v1.8.0, the plugin-protocol stack Terraform talks to.
+
+ENHANCEMENTS:
+
+* **A rejected request no longer reads as a version conflict.** familio answers some malformed
+  requests (a missing required parameter, a malformed person uuid) with the same HTTP 409 it
+  uses for a stale optimistic-lock token, and every 400 had no category at all. Diagnostics for
+  these now say "invalid request" instead of suggesting someone else edited the record
+  (go-familio v1.3.0). A stale write still reports a version conflict.
+
+* **`browser = "firefox"` finds more Linux profiles**: Firefox installed through Snap, Flatpak
+  or an XDG profile root. The existing profile order still wins (sweetcookie v0.1.0, via
+  go-familio v1.4.2).
+
+DEPENDENCIES:
+
+* `github.com/dmalch/go-familio` v1.1.0 → **v1.4.2**. 1.2.0 and 1.4.0 add library surface
+  (person search, catalog records) that the provider does not use yet; no provider code
+  changed for the bump.
+* Indirect dependencies brought to their latest minor versions, including
+  `terraform-plugin-log` v0.11.0 and `terraform-registry-address` v0.5.1.
+* CI pins golangci-lint v2.15.0.
+
 ## 0.16.3
 
 BUG FIXES:
